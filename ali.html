@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARM Store - Pakistani Fashion</title>
+  <meta name="description" content="ARM Store — Shoes, T-Shirts, Jackets, Hoodies, Watches, Glasses, Wallets, Handbags, Makeup. Free delivery. 7 days return.">
+  <style>
+    :root{
+      --accent:#ffcc00;
+      --dark:#0f1724;
+      --muted:#6b7280;
+      --success:#10b981;
+      --danger:#ef4444;
+      --card:#ffffff;
+      --bg:#f3f4f6;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);color:#0b1220;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    /* Header */
+    header.site-header{
+      background:linear-gradient(90deg,#0b1220,#112a4a);
+      color:white;padding:22px 18px;position:sticky;top:0;z-index:30;
+      box-shadow:0 6px 18px rgba(2,6,23,0.25);
+    }
+    .brand{display:flex;align-items:center;gap:16px;max-width:1200px;margin:0 auto}
+    .logo {font-size:1.5rem;font-weight:800;color:var(--accent)}
+    .top-info{margin-left:auto;text-align:right;font-size:0.95rem;color:#dbeafe}
+    .top-info a{color:var(--accent);text-decoration:none}
+    nav.main-nav{display:flex;gap:12px;justify-content:center;padding:14px 18px;background:#07102a}
+    nav.main-nav a{color:#cfe8ff;padding:10px 12px;text-decoration:none;border-radius:6px;font-weight:600}
+    nav.main-nav a:hover{background:rgba(255,204,0,0.12);color:var(--accent)}
+    /* Hero */
+    .hero{max-width:1200px;margin:20px auto;padding:28px;background:linear-gradient(180deg,#fff,#fbfbff);border-radius:12px;display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+    .hero-left h1{font-size:2rem;margin:0 0 8px;color:#0b1220}
+    .hero-left p{color:var(--muted);margin:0 0 16px}
+    .big-cta{display:inline-block;background:var(--accent);color:#000;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
+    .banner-right{background:#07203a;color:white;padding:18px;border-radius:8px}
+    .sale-tag{background:var(--danger);padding:6px 10px;border-radius:6px;color:white;font-weight:700;display:inline-block}
+    /* Collections Nav */
+    .collections-nav{max-width:1200px;margin:18px auto;display:flex;flex-wrap:wrap;gap:10px;padding:0 18px}
+    .collections-nav button{background:white;border:1px solid #e6e9ef;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+    .collections-nav button.active{background:var(--accent);border-color:var(--accent);color:#000}
+    /* Products grid */
+    .section{max-width:1200px;margin:18px auto;padding:18px;background:transparent}
+    .section h2{margin:0 0 12px;color:#07203a}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .card{
+      background:white;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(12,22,40,0.06);
+      display:flex;flex-direction:column;min-height:380px;
+    }
+    .card img{width:100%;height:200px;object-fit:cover;display:block}
+    .card-body{padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .card-body h3{margin:0 0 6px;font-size:18px}
+    .card-body p{margin:0 0 10px;color:var(--muted);font-size:14px}
+    .price-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+    .price{color:var(--danger);font-weight:800;font-size:16px}
+    .old-price{color:var(--muted);text-decoration:line-through;font-size:13px}
+    .card-actions{margin-top:10px;display:flex;gap:8px}
+    .btn{background:var(--accent);border:none;padding:10px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+    .btn.secondary{background:#111;color:white}
+    /* Cart */
+    .cart-panel{position:fixed;right:18px;bottom:18px;background:white;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.2);width:380px;max-height:80vh;overflow:auto;z-index:60}
+    .cart-toggle{position:fixed;right:18px;bottom:18px;background:var(--accent);color:#000;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(2,6,23,0.15);z-index:70}
+    .cart-head{background:#07102a;color:white;padding:12px;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:space-between}
+    .cart-body{padding:12px}
+    .cart-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9}
+    .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+    .cart-item .meta{flex:1}
+    .qty-control{display:flex;gap:6px;align-items:center}
+    .qty-control button{padding:6px 8px;border-radius:6px;border:1px solid #e6e9ef;background:white;cursor:pointer}
+    .checkout{display:flex;flex-direction:column;gap:10px;padding:12px}
+    .checkout input, .checkout textarea{padding:10px;border-radius:8px;border:1px solid #e6e9ef;width:100%}
+    .checkout .total{font-weight:800;font-size:18px;color:#07203a}
+    /* Footer */
+    footer{background:linear-gradient(90deg,#07102a,#0a2744);color:white;padding:28px 18px;margin-top:30px}
+    .footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+    .footer-col{flex:1;min-width:220px}
+    .policies p{margin:6px 0}
+    /* small */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;gap:12px}
+      .cart-panel{right:8px;left:8px;width:auto}
+      nav.main-nav{overflow:auto}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <div>
+        <div class="logo">ARM Store</div>
+        <div style="font-size:13px;color:#dbeafe">50% OFF • Free Delivery • 7 Days Return</div>
+      </div>
+      <div class="top-info">
+        <div>Call: <a href="tel:+9233311352111">0333-1352111</a></div>
+        <div>Email: <a href="mailto:alirazamemon@gmail.com">alirazamemon@gmail.com</a></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- nav -->
+  <nav class="main-nav" aria-label="main navigation">
+    <a href="#summer">Summer</a>
+    <a href="#winter">Winter</a>
+    <a href="#kids">Kids</a>
+    <a href="#shoes">Shoes</a>
+    <a href="#tshirts">T-Shirts</a>
+    <a href="#jackets">Jackets</a>
+    <a href="#hoodies">Hoodies</a>
+    <a href="#watches">Watches</a>
+    <a href="#glasses">Glasses</a>
+    <a href="#wallets">Wallets</a>
+    <a href="#handbags">Women Handbags</a>
+    <a href="#makeup">Women Makeup</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-left">
+      <h1 id="hero-title">Big Summer Sale — Up to <span style="color:#ef4444">50% OFF</span></h1>
+      <p>Pakistan's fresh style picks: shoes, t-shirts, jackets, hoodies, watches, glasses, wallets, handbags, and makeup. Prices in PKR. Free delivery nationwide.</p>
+      <a class="big-cta" href="#collections">Shop Collections</a>
+    </div>
+    <aside class="banner-right">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="sale-tag">50% OFF</div>
+        <div style="flex:1">
+          <div style="font-weight:800">Limited Time Offer</div>
+          <div style="color:#cfe8ff;font-size:13px">Hurry! While stocks last.</div>
+        </div>
+      </div>
+      <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.06)">
+      <div style="font-size:14px;color:#dbeafe"><strong>Free Delivery</strong> across Pakistan • <strong>7 days return</strong> (damaged items)</div>
+    </aside>
+  </section>
+
+  <!-- Collections anchor -->
+  <div id="collections" class="collections-nav" role="navigation" aria-label="collections navigation">
+    <!-- Buttons populate via JS to keep code shorter -->
+  </div>
+
+  <!-- Product sections container -->
+  <main id="products-container">
+
+    <!-- sections injected by JS -->
+
+  </main>
+
+  <!-- Cart toggle -->
+  <button id="cartToggle" class="cart-toggle">Cart (<span id="cartCount">0</span>)</button>
+
+  <!-- Cart panel (hidden by default) -->
+  <div id="cartPanel" class="cart-panel" style="display:none">
+    <div class="cart-head">
+      <div style="font-weight:800">Your Cart (<span id="cartCount2">0</span>)</div>
+      <button id="closeCart" style="background:transparent;border:0;color:white;cursor:pointer;font-weight:700">Close</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <!-- items -->
+    </div>
+    <div class="checkout">
+      <div class="total">Total: ₨ <span id="cartTotal">0</span></div>
+      <input id="buyerName" placeholder="Your name" />
+      <input id="buyerPhone" placeholder="Phone e.g. 0333-1352111" />
+      <input id="buyerAddress" placeholder="Delivery address" />
+      <textarea id="buyerNote" placeholder="Note (optional)" rows="2"></textarea>
+      <button id="placeOrder" class="btn">Place Order (preview)</button>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">This demo creates an order preview. To accept orders live you need a back-end or a payment gateway integration.</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3 style="margin-top:0;color:var(--accent)">ARM Store</h3>
+        <p style="color:#dbeafe">Trendy Pakistani fashion & accessories. Quality products, affordable prices, delivered across Pakistan.</p>
+        <p style="margin-top:8px">Phone: <a href="tel:+9233311352111" style="color:var(--accent)">0333-1352111</a></p>
+        <p>Email: <a href="mailto:alirazamemon@gmail.com" style="color:var(--accent)">alirazamemon@gmail.com</a></p>
+      </div>
+      <div class="footer-col policies">
+        <h4 style="color:#fff">Policies</h4>
+        <p>🚚 Free Delivery nationwide</p>
+        <p>🔁 7 Days return on damaged products (terms apply)</p>
+        <p>🔒 Secure shopping — client-side demo</p>
+      </div>
+      <div class="footer-col">
+        <h4 style="color:#fff">Collections</h4>
+        <p>Summer • Winter • Kids • Shoes • T-Shirts • Jackets • Hoodies • Watches • Glasses • Wallets • Women Handbags • Makeup</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:18px;color:#bcd3ff">© 2025 ARM Store — Made in Pakistan 🇵🇰</div>
+  </footer>
+
+  <!-- JavaScript: products & cart logic -->
+  <script>
+    // ---------- PRODUCT DATA ----------
+    // Each collection has array of products (id must be unique)
+    const DATA = {
+      "Summer Collection": [
+        {id:'s1',title:'Summer Linen Shirt',price:2200,old:4400,img:'https://images.unsplash.com/photo-1520975698519-7e7f8b6a7af8?auto=format&fit=crop&w=800&q=80'},
+        {id:'s2',title:'Beach Shorts',price:1800,old:3600,img:'https://images.unsplash.com/photo-1520975911493-9cb0ec5c3d9a?auto=format&fit=crop&w=800&q=80'},
+        {id:'s3',title:'Sun Hat',price:900,old:1800,img:'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Winter Collection": [
+        {id:'w1',title:'Woolen Scarf',price:1500,old:3000,img:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80'},
+        {id:'w2',title:'Warm Coat',price:6800,old:13600,img:'https://images.unsplash.com/photo-1602810318383-fda8b6fa9a1a?auto=format&fit=crop&w=800&q=80'},
+        {id:'w3',title:'Knitted Gloves',price:700,old:1400,img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Kids Collection": [
+        {id:'k1',title:'Kids T-Shirt',price:1200,old:2400,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80'},
+        {id:'k2',title:'Kids Shorts',price:1000,old:2000,img:'https://images.unsplash.com/photo-1606813908787-fb0b8b3c4d3b?auto=format&fit=crop&w=800&q=80'},
+        {id:'k3',title:'Kids Hoodie',price:1800,old:3600,img:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Shoes": [
+        {id:'sh1',title:'Stylish Sneakers',price:3500,old:7000,img:'https://images.unsplash.com/photo-1606813908787-fb0b8b3c4d3b?auto=format&fit=crop&w=800&q=80'},
+        {id:'sh2',title:'Running Shoes',price:4200,old:8400,img:'https://images.unsplash.com/photo-1528701800489-20be0d0c3e48?auto=format&fit=crop&w=800&q=80'},
+        {id:'sh3',title:'Formal Leather Shoes',price:5200,old:10400,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "T-Shirts": [
+        {id:'t1',title:'Classic Cotton Tee',price:2000,old:4000,img:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80'},
+        {id:'t2',title:'Graphic Tee',price:2300,old:4600,img:'https://images.unsplash.com/photo-1602810318383-02a59f1a3f6b?auto=format&fit=crop&w=800&q=80'},
+        {id:'t3',title:'Premium Polo',price:2600,old:5200,img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Jackets": [
+        {id:'j1',title:'Leather Jacket',price:5000,old:10000,img:'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80'},
+        {id:'j2',title:'Denim Jacket',price:3400,old:6800,img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'},
+        {id:'j3',title:'Bomber Jacket',price:3900,old:7800,img:'https://images.unsplash.com/photo-1618354691373-d851c3a86636?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Hoodies": [
+        {id:'hd1',title:'Classic Hoodie',price:3000,old:6000,img:'https://images.unsplash.com/photo-1618354691373-d851c3a86636?auto=format&fit=crop&w=800&q=80'},
+        {id:'hd2',title:'Zip Hoodie',price:3200,old:6400,img:'https://images.unsplash.com/photo-1602810318383-fda8b6fa9a1a?auto=format&fit=crop&w=800&q=80'},
+        {id:'hd3',title:'Oversized Hoodie',price:3600,old:7200,img:'https://images.unsplash.com/photo-1520975911493-9cb0ec5c3d9a?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Watches": [
+        {id:'wt1',title:'Sport Watch',price:2500,old:5000,img:'https://images.unsplash.com/photo-1519741499570-0f7bf8cc5d11?auto=format&fit=crop&w=800&q=80'},
+        {id:'wt2',title:'Classic Watch',price:4200,old:8400,img:'https://images.unsplash.com/photo-1519741499570-0f7bf8cc5d11?auto=format&fit=crop&w=800&q=80'},
+        {id:'wt3',title:'Luxury Watch',price:9500,old:19000,img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Glasses": [
+        {id:'gl1',title:'Aviator Sunglasses',price:1200,old:2400,img:'https://images.unsplash.com/photo-1518546305929-005f8b6b7f58?auto=format&fit=crop&w=800&q=80'},
+        {id:'gl2',title:'Round Glasses',price:900,old:1800,img:'https://images.unsplash.com/photo-1520975698519-7e7f8b6a7af8?auto=format&fit=crop&w=800&q=80'},
+        {id:'gl3',title:'Square Frame',price:1100,old:2200,img:'https://images.unsplash.com/photo-1518546305929-005f8b6b7f58?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Wallets": [
+        {id:'wl1',title:'Leather Wallet',price:1500,old:3000,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80'},
+        {id:'wl2',title:'Slim Wallet',price:900,old:1800,img:'https://images.unsplash.com/photo-1519741499570-0f7bf8cc5d11?auto=format&fit=crop&w=800&q=80'},
+        {id:'wl3',title:'Travel Wallet',price:2200,old:4400,img:'https://images.unsplash.com/photo-1606813908787-fb0b8b3c4d3b?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Women Handbags": [
+        {id:'hb1',title:'Leather Handbag',price:4200,old:8400,img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'},
+        {id:'hb2',title:'Tote Bag',price:2500,old:5000,img:'https://images.unsplash.com/photo-1520975911493-9cb0ec5c3d9a?auto=format&fit=crop&w=800&q=80'},
+        {id:'hb3',title:'Clutch Purse',price:1900,old:3800,img:'https://images.unsplash.com/photo-1602810318383-02a59f1a3f6b?auto=format&fit=crop&w=800&q=80'}
+      ],
+      "Women Makeup": [
+        {id:'mm1',title:'Makeup Kit',price:3500,old:7000,img:'https://images.unsplash.com/photo-1520975911493-9cb0ec5c3d9a?auto=format&fit=crop&w=800&q=80'},
+        {id:'mm2',title:'Lipstick Set',price:900,old:1800,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80'},
+        {id:'mm3',title:'Foundation',price:1100,old:2200,img:'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80'}
+      ]
+    };
+
+    // ---------- RENDER SECTIONS ----------
+    const productsContainer = document.getElementById('products-container');
+    const collectionsNav = document.getElementById('collections');
+
+    function createSection(collectionName, items){
+      const sec = document.createElement('section');
+      sec.className = 'section';
+      sec.id = collectionName.toLowerCase().replace(/\s+/g,'-');
+      sec.innerHTML = <h2>${collectionName}</h2><div class="grid"></div>;
+      const grid = sec.querySelector('.grid');
+      items.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/800x500?text=Image'">
+          <div class="card-body">
+            <div>
+              <h3>${escapeHtml(p.title)}</h3>
+              <p>High quality product from ARM Store</p>
+            </div>
+            <div>
+              <div class="price-row">
+                <div>
+                  <div class="price">₨ ${numberWithCommas(p.price)}</div>
+                  <div class="old-price">₨ ${numberWithCommas(p.old)}</div>
+                </div>
+                <div>
+                  <div class="card-actions">
+                    <button class="btn add-to-cart" data-id="${p.id}">Add to Cart</button>
+                    <button class="btn secondary view-btn" data-id="${p.id}">View</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+      return sec;
+    }
+
+    // render collections nav + sections
+    Object.keys(DATA).forEach((colName, idx)=>{
+      const btn = document.createElement('button');
+      btn.textContent = colName;
+      btn.dataset.target = colName.toLowerCase().replace(/\s+/g,'-');
+      if(idx===0) btn.classList.add('active');
+      btn.addEventListener('click', ()=> {
+        document.querySelectorAll('.collections-nav button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'start'});
+      });
+      collectionsNav.appendChild(btn);
+
+      const sec = createSection(colName, DATA[colName]);
+      productsContainer.appendChild(sec);
+    });
+
+    // ---------- CART LOGIC ----------
+    let CART = JSON.parse(localStorage.getItem('arm_cart')||'{}'); // {id: qty}
+    const cartToggle = document.getElementById('cartToggle');
+    const cartPanel = document.getElementById('cartPanel');
+    const cartBody = document.getElementById('cartBody');
+    const cartCount = document.getElementById('cartCount');
+    const cartCount2 = document.getElementById('cartCount2');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function saveCart(){ localStorage.setItem('arm_cart', JSON.stringify(CART)); renderCart(); updateCartBadges(); }
+
+    function getProductById(id){
+      for(const col of Object.values(DATA)){
+        const p = col.find(x=>x.id===id);
+        if(p) return p;
+      }
+      return null;
+    }
+
+    function addToCart(id, qty=1){
+      CART[id] = (CART[id]||0) + qty;
+      saveCart();
+      showToast('Added to cart');
+    }
+
+    function setQty(id, qty){
+      if(qty<=0) delete CART[id]; else CART[id]=qty;
+      saveCart();
+    }
+
+    function removeFromCart(id){
+      delete CART[id];
+      saveCart();
+    }
+
+    function cartItemsDetailed(){
+      const list = [];
+      for(const id in CART){
+        const prod = getProductById(id);
+        if(prod) list.push({...prod, qty:CART[id]});
+      }
+      return list;
+    }
+
+    function cartTotal(){
+      return cartItemsDetailed().reduce((s,p)=>s + p.price * p.qty,0);
+    }
+
+    function updateCartBadges(){
+      const count = Object.values(CART).reduce((s,n)=>s+n,0);
+      cartCount.textContent = count;
+      cartCount2.textContent = count;
+    }
+
+    function renderCart(){
+      cartBody.innerHTML = '';
+      const items = cartItemsDetailed();
+      if(items.length===0){
+        cartBody.innerHTML = '<div style="padding:16px;color:var(--muted)">Your cart is empty.</div>';
+      } else {
+        items.forEach(it=>{
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          row.innerHTML = `
+            <img src="${it.img}" alt="${escapeHtml(it.title)}" onerror="this.onerror=null;this.src='https://via.placeholder.com/150?text=Image'">
+            <div class="meta">
+              <div style="font-weight:700">${escapeHtml(it.title)}</div>
+              <div style="color:var(--muted);font-size:13px">₨ ${numberWithCommas(it.price)} x ${it.qty}</div>
+              <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+                <div class="qty-control">
+                  <button data-action="decrease" data-id="${it.id}">-</button>
+                  <div style="padding:6px 8px;border:1px solid #e6e9ef;border-radius:6px;margin:0 6px">${it.qty}</div>
+                  <button data-action="increase" data-id="${it.id}">+</button>
+                </div>
+                <button data-action="remove" data-id="${it.id}" style="background:transparent;border:0;color:var(--danger);cursor:pointer;font-weight:700">Remove</button>
+              </div>
+            </div>
+          `;
+          cartBody.appendChild(row);
+        });
+      }
+      cartTotalEl.textContent = numberWithCommas(cartTotal());
+    }
+
+    // event delegation for add-to-cart & view
+    document.addEventListener('click', (e)=>{
+      const addBtn = e.target.closest('.add-to-cart');
+      if(addBtn){ addToCart(addBtn.dataset.id,1); return; }
+      const viewBtn = e.target.closest('.view-btn');
+      if(viewBtn){
+        const p = getProductById(viewBtn.dataset.id);
+        if(p) alert(${p.title}\n\nPrice: ₨ ${numberWithCommas(p.price)}\n\n${p.title} - high quality product from ARM Store.);
+        return;
+      }
+    });
+
+    // cart toggle
+    cartToggle.addEventListener('click', ()=> {
+      cartPanel.style.display = (cartPanel.style.display==='none' || cartPanel.style.display==='') ? 'block' : 'none';
+    });
+    document.getElementById('closeCart').addEventListener('click', ()=> cartPanel.style.display='none');
+
+    // cart body button actions
+    cartBody.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button');
+      if(!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      if(action==='increase') setQty(id, (CART[id]||0)+1);
+      if(action==='decrease') setQty(id, Math.max(0,(CART[id]||0)-1));
+      if(action==='remove') removeFromCart(id);
+    });
+
+    // place order (client-side preview)
+    document.getElementById('placeOrder').addEventListener('click', ()=>{
+      const name = document.getElementById('buyerName').value.trim();
+      const phone = document.getElementById('buyerPhone').value.trim();
+      const address = document.getElementById('buyerAddress').value.trim();
+      const note = document.getElementById('buyerNote').value.trim();
+      if(!name || !phone || !address){ alert('Please enter Name, Phone and Delivery Address.'); return; }
+      const items = cartItemsDetailed();
+      if(items.length===0){ alert('Your cart is empty.'); return; }
+      // create order text
+      let body = Order preview from ARM Store\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\nNote: ${note}\n\nItems:\n;
+      items.forEach(it=>{
+        body += - ${it.title} x ${it.qty} = ₨ ${numberWithCommas(it.price * it.qty)}\n;
+      });
+      body += \nTotal: ₨ ${numberWithCommas(cartTotal())}\n\nDelivery: Free\nReturn policy: 7 days for damaged products\n\nContact: 0333-1352111 | alirazamemon@gmail.com\n;
+      // open mailto (order preview). On real site you'd send to back-end.
+      const mailto = mailto:alirazamemon@gmail.com?subject=${encodeURIComponent('New Order from ARM Store')}&body=${encodeURIComponent(body)};
+      window.location.href = mailto;
+    });
+
+    // initialize
+    updateCartBadges();
+    renderCart();
+
+    // helper functions
+    function numberWithCommas(x){ return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+    function escapeHtml(text){ return text.replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+
+    // sample toast
+    function showToast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      Object.assign(t.style,{position:'fixed',left:'50%',bottom:'80px',transform:'translateX(-50%)',background:'#111',color:'white',padding:'10px 16px',borderRadius:'8px',zIndex:9999,opacity:0});
+      document.body.appendChild(t);
+      setTimeout(()=>t.style.opacity=1,10);
+      setTimeout(()=>{t.style.opacity=0;setTimeout(()=>t.remove(),300)},1600);
+    }
+
+    // optional: pre-open first section on load
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.collections-nav button')[0]?.classList.add('active');
+    });
+
+  </script>
+</body>
+</html>
